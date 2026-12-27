@@ -133,7 +133,7 @@
     "checkUpdatesDesc": "ตรวจสอบเวอร์ชันใหม่และอัปเดตอัตโนมัติ",
     "diagnosticBundle": "ส่งออกข้อมูลวินิจฉัยระบบ...",
     "diagnosticBundleDesc": "ข้อมูลระบบที่ตัดข้อมูลลับแล้วสำหรับแจ้งปัญหา",
-    "aboutDataCore": "เกี่ยวกับ DataCore...",
+    "aboutDataCore": "เกี่ยวกับ DataCore Community...",
     "aboutDataCoreDesc": "เวอร์ชัน ฐานข้อมูลที่รองรับ และข้อมูลโปรเจกต์",
     "exportImportConnections": "ส่งออก / นำเข้าการเชื่อมต่อ...",
     "exportImportConnectionsDesc": "ไฟล์ชุดเชื่อมต่อเข้ารหัสด้วยรหัสผ่าน (.dcconn) พร้อมโฟลเดอร์",
@@ -150,7 +150,8 @@
     "pinPopoverAutoLockOff": "ล็อกอัตโนมัติ: ปิด (ล็อกตอนเปิดแอป / กดล็อกเอง)"
   },
   "about": {
-    "title": "เกี่ยวกับ DataCore",
+    "title": "เกี่ยวกับ DataCore Community",
+    "editionBadge": "เวอร์ชัน Community",
     "tagline": "โปรแกรมจัดการฐานข้อมูลเนทีฟสำหรับ macOS ที่เบาและเร็ว สำหรับนักพัฒนายุคใหม่",
     "supportedEngines": "ฐานข้อมูลที่รองรับ",
     "securityTitle": "Vault ภายในเครื่องที่ปลอดภัย",

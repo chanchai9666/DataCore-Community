@@ -4,6 +4,7 @@ import { X, Database, ShieldCheck, Zap, ExternalLink, Copy, RefreshCw, User } fr
 import { useTranslation } from 'react-i18next';
 import { toast } from 'sonner';
 import pkg from '../../../package.json';
+import { CommunityBadge } from '../common/CommunityBadge';
 
 export const APP_REPOSITORY_URL = 'https://github.com/chanchai9666/DataCore-Community';
 export const APP_AUTHOR = 'chanchai';
@@ -107,12 +108,20 @@ export const AboutModal: React.FC<AboutModalProps> = ({
                 <Database className="w-7 h-7" />
               </div>
               <h2 className="text-xl font-bold tracking-tight">DataCore Community</h2>
-              <span
-                data-testid="about-version"
-                className="px-2 py-0.5 rounded-full text-[11px] font-mono font-semibold bg-sidebar border border-line text-muted"
-              >
-                v{version}
-              </span>
+              <div className="flex items-center justify-center gap-2">
+                <CommunityBadge
+                  size="sm"
+                  showDot
+                  label={t('about.editionBadge', 'Community Edition')}
+                  testId="about-community-badge"
+                />
+                <span
+                  data-testid="about-version"
+                  className="px-2 py-0.5 rounded-full text-[11px] font-mono font-semibold bg-sidebar border border-line text-muted"
+                >
+                  v{version}
+                </span>
+              </div>
               <p id="about-modal-desc" className="text-xs text-muted leading-relaxed max-w-xs">
                 {t(
                   'about.tagline',

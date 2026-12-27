@@ -83,6 +83,11 @@
   --json-number: #047857;
   --json-bool: #b45309;
   --json-null: #6e6e73;
+
+  /* Edition Badge (Community) */
+  --edition-bg: #d1fae5;
+  --edition-text: #065f46;
+  --edition-border: #6ee7b7;
 }
 
 .dark {
@@ -154,6 +159,11 @@
   --json-number: #34d399;
   --json-bool: #f59e0b;
   --json-null: #94a3b8;
+
+  /* Edition Badge (Community) */
+  --edition-bg: #0c2e24;
+  --edition-text: #6ee7b7;
+  --edition-border: #1b5e49;
 }
 
 /* Warm Paper / Sketch Theme (Option 2) */
@@ -232,6 +242,11 @@
   --json-number: #8c5a18;
   --json-bool: #9a3f3a;
   --json-null: #6b655b;
+
+  /* Edition Badge (Community) */
+  --edition-bg: #d6efe2;
+  --edition-text: #0f5132;
+  --edition-border: #5da684;
 }
 
 /* Sketch polish for Warm Paper theme */
@@ -310,6 +325,11 @@
   --json-number: #fbbf24;
   --json-bool: #c084fc;
   --json-null: #a699c2;
+
+  /* Edition Badge (Community) */
+  --edition-bg: #112e2a;
+  --edition-text: #5ce1b8;
+  --edition-border: #235c52;
 }
 
 /* Terracotta Zine (Newsprint & Burnt Terracotta Indie Light Theme) */
@@ -386,6 +406,11 @@
   --json-number: #2f7a5b;
   --json-bool: #9b3d24;
   --json-null: #6e6459;
+
+  /* Edition Badge (Community) */
+  --edition-bg: #d7ece0;
+  --edition-text: #134e35;
+  --edition-border: #24201c;
 }
 
 /* WCAG 2.1 AA / AAA High-Contrast Enhancements */
@@ -433,6 +458,9 @@
   --border-color: #000000;
   --text-primary: #000000;
   --text-secondary: #242426;
+  --edition-bg: #d1fae5;
+  --edition-text: #004d2c;
+  --edition-border: #000000;
 }
 
 .dark.high-contrast,
@@ -480,6 +508,9 @@
   --border-color: #ffffff;
   --text-primary: #ffffff;
   --text-secondary: #dddddf;
+  --edition-bg: #00291c;
+  --edition-text: #6ee7a8;
+  --edition-border: #ffffff;
 }
 
 @media (prefers-contrast: more) {
@@ -529,6 +560,9 @@
     --border-color: #000000;
     --text-primary: #000000;
     --text-secondary: #242426;
+    --edition-bg: #d1fae5;
+    --edition-text: #004d2c;
+    --edition-border: #000000;
   }
   .dark,
   .dark[data-theme='midnight-cassette'],
@@ -576,6 +610,9 @@
     --border-color: #ffffff;
     --text-primary: #ffffff;
     --text-secondary: #dddddf;
+    --edition-bg: #00291c;
+    --edition-text: #6ee7a8;
+    --edition-border: #ffffff;
   }
 }
 

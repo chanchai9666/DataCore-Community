@@ -18,6 +18,7 @@ describe('AboutModal', () => {
   it('renders app info, version, engines and GitHub link', () => {
     render(<AboutModal isOpen={true} onClose={vi.fn()} version="1.2.3" />);
     expect(screen.getByText(/About DataCore/i)).toBeInTheDocument();
+    expect(screen.getByTestId('about-community-badge')).toHaveTextContent('Community Edition');
     expect(screen.getByTestId('about-version')).toHaveTextContent('v1.2.3');
     expect(screen.getByText('PostgreSQL')).toBeInTheDocument();
     expect(screen.getByText('DuckDB')).toBeInTheDocument();
@@ -53,6 +54,7 @@ describe('AboutModal', () => {
       await changeLanguage('th');
     });
     render(<AboutModal isOpen={true} onClose={vi.fn()} version="1.0.0" />);
-    expect(screen.getByText('เกี่ยวกับ DataCore')).toBeInTheDocument();
+    expect(screen.getByText('เกี่ยวกับ DataCore Community')).toBeInTheDocument();
+    expect(screen.getByTestId('about-community-badge')).toHaveTextContent('เวอร์ชัน Community');
   });
 });

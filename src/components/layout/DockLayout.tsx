@@ -21,6 +21,7 @@ import type { CellValue, ConnectionConfig, QueryResult, Tab, TableFilterState } 
 import { type AppTheme } from '../../types/theme';
 import { saveWorkspaceDebounced } from '../../utils/workspacePersistence';
 import { AppErrorBoundary } from '../common/AppErrorBoundary';
+import { CommunityBadge } from '../common/CommunityBadge';
 
 const InsertRowModal = lazy(() =>
   import('../grid/InsertRowModal').then((m) => ({ default: m.InsertRowModal }))
@@ -477,7 +478,13 @@ export const DockLayout: React.FC<DockLayoutProps> = ({
           {!activeTab ? (
             /* Empty State */
             <div className="flex-1 flex flex-col items-center justify-center p-8 text-center text-muted">
-              <Layers className="w-16 h-16 mb-4 opacity-25" />
+              <div className="w-12 h-12 mb-3 rounded-xl border bg-[var(--edition-bg)] border-[var(--edition-border)] text-[var(--edition-text)] flex items-center justify-center">
+                <Layers className="w-6 h-6" />
+              </div>
+              <div className="flex items-center gap-2 mb-3">
+                <span className="text-sm font-bold tracking-tight text-text">DataCore</span>
+                <CommunityBadge size="sm" showDot testId="empty-community-badge" />
+              </div>
               <h3 className="text-base font-semibold mb-1 text-text">
                 {hasConnectedDatabase ? t('layout.noOpenTabs', 'No open tabs') : t('layout.noDatabaseConnected', 'No database connected')}
               </h3>

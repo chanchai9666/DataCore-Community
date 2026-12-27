@@ -19,6 +19,7 @@ describe('StatusBar Component', () => {
 
   it('renders default Ready state and Disconnected status', () => {
     render(<StatusBar />);
+    expect(screen.getByTestId('status-community-badge')).toHaveTextContent('Community');
     expect(screen.getByText('Ready')).toBeInTheDocument();
     expect(screen.getByText('Disconnected')).toBeInTheDocument();
   });

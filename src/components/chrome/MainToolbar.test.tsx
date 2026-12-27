@@ -709,6 +709,11 @@ describe('MainToolbar Component', () => {
     const brandContainer = brandLabel.parentElement;
     expect(brandContainer).toHaveAttribute('data-tauri-drag-region');
     expect(brandContainer?.querySelector('svg')).toHaveClass('pointer-events-none');
+
+    const badge = screen.getByTestId('toolbar-community-badge');
+    expect(badge).toHaveClass('pointer-events-none');
+    expect(badge).toHaveTextContent('CE');
+    expect(badge).toHaveTextContent('Community');
   });
 
   it('grants Tauri window dragging and maximize toggle permissions in capabilities', () => {

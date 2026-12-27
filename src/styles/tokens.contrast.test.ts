@@ -146,6 +146,13 @@ describe('WCAG 2.1 AA Contrast across all 5 themes (UX-002)', () => {
         const ratio = contrastRatio(fg, bg);
         expect(ratio, `${themeId}: --badge-text (${fg}) on --badge-bg (${bg})`).toBeGreaterThanOrEqual(4.5);
       });
+
+      it('meets >= 4.5:1 for --edition-text on --edition-bg', () => {
+        const fg = resolveVar(vars, '--edition-text');
+        const bg = resolveVar(vars, '--edition-bg');
+        const ratio = contrastRatio(fg, bg);
+        expect(ratio, `${themeId}: --edition-text (${fg}) on --edition-bg (${bg})`).toBeGreaterThanOrEqual(4.5);
+      });
     });
   }
 

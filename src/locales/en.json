@@ -133,7 +133,7 @@
     "checkUpdatesDesc": "Check for new releases & auto-update",
     "diagnosticBundle": "Export Diagnostic Bundle...",
     "diagnosticBundleDesc": "Sanitized system info for bug reporting",
-    "aboutDataCore": "About DataCore...",
+    "aboutDataCore": "About DataCore Community...",
     "aboutDataCoreDesc": "Version, supported databases & project info",
     "exportImportConnections": "Export / Import Connections...",
     "exportImportConnectionsDesc": "Password-encrypted bundle (.dcconn) with folders",
@@ -150,7 +150,8 @@
     "pinPopoverAutoLockOff": "Auto-lock: Off (Launch / manual only)"
   },
   "about": {
-    "title": "About DataCore",
+    "title": "About DataCore Community",
+    "editionBadge": "Community Edition",
     "tagline": "A lightweight native macOS database manager for modern developers.",
     "supportedEngines": "Supported Databases",
     "securityTitle": "Secure Local Vault",

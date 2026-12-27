@@ -8,6 +8,7 @@ import { useTabStore } from '../../stores/tabStore';
 import { useTransferMonitorStore, formatEta } from '../../stores/transferMonitorStore';
 import { useModalStore } from '../../stores/modalStore';
 import { changeLanguage } from '../../i18n';
+import { CommunityBadge } from '../common/CommunityBadge';
 
 export interface StatusBarProps {
   className?: string;
@@ -80,8 +81,10 @@ export const StatusBar: React.FC<StatusBarProps> = ({ className = '' }) => {
       data-testid="status-bar"
       className={`h-status bg-panel border-t border-line text-[11px] text-muted flex items-center justify-between px-3 select-none flex-shrink-0 transition-colors ${className}`}
     >
-      {/* Left: Last executed query or status message */}
-      <div className="flex items-center gap-2 max-w-[60%] truncate">
+      {/* Left: Community badge & last executed query or status message */}
+      <div className="flex items-center gap-2 max-w-[60%] min-w-0">
+        <CommunityBadge size="xs" showDot testId="status-community-badge" />
+        <span className="h-3 w-px bg-line shrink-0" aria-hidden="true" />
         {statusMessage ? (
           <span className="truncate text-text font-mono">{statusMessage}</span>
         ) : lastQuery ? (

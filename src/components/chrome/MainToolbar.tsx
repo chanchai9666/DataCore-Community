@@ -32,6 +32,7 @@ import { useConnectionStore } from '../../stores/connectionStore';
 import { useTabStore } from '../../stores/tabStore';
 import { useTransferMonitorStore } from '../../stores/transferMonitorStore';
 import { DbBadge } from '../sidebar/DbBadge';
+import { CommunityBadge } from '../common/CommunityBadge';
 import { formatServerVersionBadge, getDegradationNotes } from '../../utils/serverProfile';
 import type { ConnectionConfig } from '../../types/db';
 import {
@@ -621,6 +622,12 @@ export const MainToolbar: React.FC<MainToolbarProps> = ({
           <div className="flex items-center text-accent font-bold tracking-wide mr-1 lg:mr-2 select-none shrink-0" data-tauri-drag-region>
             <Database className="w-4 h-4 xl:mr-1.5 shrink-0 pointer-events-none" />
             <span className="hidden xl:inline text-xs font-semibold text-text pointer-events-none">DataCore</span>
+            <CommunityBadge
+              size="xs"
+              responsive
+              className="ml-1.5 pointer-events-none"
+              testId="toolbar-community-badge"
+            />
           </div>
 
           <div className="h-5 w-px bg-line mx-0.5 lg:mx-1 shrink-0" />

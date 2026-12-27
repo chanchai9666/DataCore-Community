@@ -79,6 +79,7 @@ describe('DockLayout', () => {
 
   it('renders empty state when there are no open tabs', async () => {
     render(<DockLayout />);
+    expect(screen.getByTestId('empty-community-badge')).toHaveTextContent('Community');
     expect(screen.getByText(/no open tabs/i)).toBeInTheDocument();
   });
 

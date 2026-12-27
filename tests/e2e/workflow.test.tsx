@@ -126,7 +126,8 @@ describe('E2E Workflow Test', () => {
     render(<App />);
 
     // 1. Initial State: TitleBar renders with "DataCore", ObjectBrowser and empty state exist
-    expect(screen.getByText('DataCore')).toBeInTheDocument();
+    expect(screen.getAllByText('DataCore').length).toBeGreaterThanOrEqual(1);
+    expect(screen.getByTestId('toolbar-community-badge')).toBeInTheDocument();
     expect(screen.getByText(/no database connected|no open tabs/i)).toBeInTheDocument();
 
     // 2. Open ConnectionDialog and add SQLite connection
