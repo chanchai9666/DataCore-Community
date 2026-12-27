@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+export PATH="$HOME/.cargo/bin:$PATH"
+
+cargo fmt --manifest-path src-tauri/Cargo.toml --check
+cargo clippy --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings
+
+if command -v cargo-audit >/dev/null 2>&1; then
+  cargo audit --file src-tauri/Cargo.lock
+else
+  echo "Warning: cargo-audit is not installed; skipping Rust advisory audit (install via: cargo install cargo-audit)" >&2
+fi
+
+pnpm exec tsc --noEmit
+pnpm exec tsc -p tsconfig.test.json --noEmit
+pnpm test

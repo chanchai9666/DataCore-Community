@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/png" href="/icon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DataCore Community</title>
+    <script>
+      try {
+        var stored = localStorage.getItem('datacore-theme');
+        var theme =
+          stored === 'light' ||
+          stored === 'dark' ||
+          stored === 'warm-paper' ||
+          stored === 'midnight-cassette' ||
+          stored === 'terracotta-zine'
+            ? stored
+            : window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+              ? 'dark'
+              : 'light';
+        var root = document.documentElement;
+        root.classList.toggle('dark', theme === 'dark' || theme === 'midnight-cassette');
+        if (theme === 'warm-paper' || theme === 'midnight-cassette' || theme === 'terracotta-zine') {
+          root.setAttribute('data-theme', theme);
+        } else {
+          root.removeAttribute('data-theme');
+        }
+      } catch (e) {}
+    </script>
+  </head>
+
+  <body>
+    <div id="root"></div>
+    <div id="portal" style="position: fixed; left: 0; top: 0; z-index: 9999;"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,48 @@
+# Dependencies
+node_modules/
+target/
+src-tauri/target/
+
+# Dist
+dist/
+dist-ssr/
+.vite/
+playwright-report/
+test-results/
+
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Superpowers scratch
+.superpowers/
+.perch/
+
+# Temporary & AI tools output
+repomix-output*
+*.tmp
+*.bak
+
+# Environment files
+.env
+.env.local
+*.local
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?

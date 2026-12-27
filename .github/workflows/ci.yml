@@ -1,0 +1,127 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+    paths-ignore:
+      - '**/*.md'
+      - 'docs/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  changes:
+    name: Detect Changed Paths
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      frontend: ${{ steps.filter.outputs.frontend }}
+      rust: ${{ steps.filter.outputs.rust }}
+      lockfiles: ${{ steps.filter.outputs.lockfiles }}
+    steps:
+      - name: Checkout repository
+        if: github.event_name != 'workflow_dispatch'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Filter changed paths
+        if: github.event_name != 'workflow_dispatch'
+        id: filter
+        uses: dorny/paths-filter@ceb8a2b8f2d89434be7ff52d3de7ec3738c5cc9d # v4.0.3
+        with:
+          filters: |
+            frontend:
+              - 'src/**'
+              - 'index.html'
+              - 'package.json'
+              - 'pnpm-lock.yaml'
+              - 'vite.config.ts'
+              - 'tsconfig*.json'
+              - 'tailwind.config.js'
+              - 'postcss.config.js'
+            rust:
+              - 'src-tauri/**'
+              - 'src/types/bindings.ts'
+            lockfiles:
+              - 'pnpm-lock.yaml'
+              - 'src-tauri/Cargo.lock'
+
+  frontend:
+    name: Frontend Test & Build
+    needs: changes
+    if: needs.changes.outputs.frontend == 'true' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        with:
+          version: 12.14.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: 'pnpm'
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm test
+      - run: pnpm build
+      - run: pnpm exec tsc -p tsconfig.test.json --noEmit
+
+  rust:
+    name: Rust Check, Clippy & Test
+    needs: changes
+    if: needs.changes.outputs.rust == 'true' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1 # stable
+        with:
+          components: rustfmt, clippy
+      - uses: swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          workspaces: src-tauri -> target
+      - name: Install Linux Tauri system deps
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libappindicator3-dev librsvg2-dev patchelf
+      - run: cargo fmt --manifest-path src-tauri/Cargo.toml --check
+      - run: cargo clippy --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings
+      - run: cargo test --manifest-path src-tauri/Cargo.toml --lib --bins --test real_db_e2e
+      - name: Verify TypeScript bindings are in sync
+        run: |
+          cargo test --manifest-path src-tauri/Cargo.toml --lib test_specta_typescript_export -- --nocapture
+          git diff --exit-code src/types/bindings.ts
+
+  audit:
+    name: Dependency Security Audit
+    needs: changes
+    if: needs.changes.outputs.lockfiles == 'true' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        with:
+          version: 12.14.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+      - name: Audit Node dependencies (high/critical gate)
+        # Tracked moderate GitHub Dependabot alerts (Reviewed: 2026-11-20, Owner: @chanchai9666, Next review: 2027-02-20):
+        # - GHSA-g3hv-75wg-m249: minimatch pulled transitively by @glideapps/glide-data-grid -> @linaria/*
+        # - GHSA-c859-jr93-m5j4: minimatch pulled transitively by @glideapps/glide-data-grid -> @linaria/*
+        run: pnpm audit --audit-level=high
+      - name: Install cargo-audit
+        uses: taiki-e/install-action@501bf3595e5fdb7b77ce4ef5d2296dfecfe6602c # v2.91.3
+        with:
+          tool: cargo-audit
+      - name: Audit Rust dependencies
+        # Resolved in Phase 4 (#294):
+        # - RUSTSEC-2023-0071: resolved by upgrading sqlx to 0.9.x (no longer pulls rsa 0.9)
+        # - RUSTSEC-2026-0459: resolved by upgrading rusqlite to 0.43.x (libsqlite3-sys >= 0.40)
+        # Tracked moderate GitHub Dependabot alert / unsound notice (Reviewed: 2026-11-20, Owner: @chanchai9666, Next review: 2027-02-20):
+        # - GHSA-wrw7-89jp-8q8g (RUSTSEC-2024-0429): glib 0.18.5 pulled via Tauri Linux GTK bindings (fixed in 0.20.0; not used in macOS target)
+        run: cargo audit --file src-tauri/Cargo.lock

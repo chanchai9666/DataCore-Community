@@ -1,0 +1,234 @@
+@import './styles/tokens.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    overscroll-behavior: none;
+    font-family: var(--font-ui);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    user-select: none;
+    -webkit-user-select: none;
+    color: var(--text);
+    background-color: var(--bg-panel);
+  }
+
+  /* macOS Native Style: Clean, unobtrusive focus rings */
+  :focus {
+    outline: none;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: -1px;
+  }
+}
+
+/* Custom minimal scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb, rgba(156, 163, 175, 0.4));
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-thumb-hover, rgba(156, 163, 175, 0.7));
+}
+
+/* Allow text selection inside Glide Data Grid overlay editor portal and text/code content */
+#portal input,
+#portal textarea,
+pre,
+code,
+input,
+textarea,
+[contenteditable='true'],
+.cm-editor,
+.cm-content,
+.cm-line {
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+/* macOS Native-style Pure CSS Motion System */
+@keyframes dc-enter {
+  from {
+    opacity: var(--dc-enter-opacity, 1);
+    transform: translate3d(var(--dc-enter-x, 0), var(--dc-enter-y, 0), 0)
+      scale(var(--dc-enter-scale, 1));
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.animate-in {
+  animation-name: dc-enter;
+  animation-duration: 160ms;
+  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  animation-fill-mode: both;
+}
+
+.fade-in {
+  --dc-enter-opacity: 0;
+}
+
+.zoom-in-95 {
+  --dc-enter-scale: 0.95;
+}
+
+.slide-in-from-right {
+  --dc-enter-x: 24px;
+}
+
+.slide-in-from-left {
+  --dc-enter-x: -24px;
+}
+
+.slide-in-from-top-2 {
+  --dc-enter-y: -8px;
+}
+
+.slide-in-from-bottom-2 {
+  --dc-enter-y: 8px;
+}
+
+.animate-in.duration-100 {
+  animation-duration: 100ms;
+}
+
+.animate-in.duration-150 {
+  animation-duration: 150ms;
+}
+
+.animate-in.duration-200 {
+  animation-duration: 200ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-in {
+    animation-duration: 1ms !important;
+  }
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+/* CodeMirror tooltips portaled to document.body */
+.cm-tooltip {
+  z-index: var(--z-popover, 60) !important;
+  background-color: var(--bg-panel) !important;
+  color: var(--text) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 6px;
+  box-shadow: var(--shadow-popover, 0 4px 12px rgba(0, 0, 0, 0.12));
+  font-family: var(--font-mono);
+}
+
+.cm-tooltip.cm-tooltip-autocomplete > ul > li[aria-selected] {
+  background-color: var(--sel) !important;
+  color: var(--text) !important;
+}
+
+/* Sonner toast close button positioning (avoid clipping on right edge) */
+[data-sonner-toast] {
+  padding-right: 2.25rem !important;
+}
+
+[data-sonner-toast] [data-close-button] {
+  position: absolute !important;
+  left: auto !important;
+  right: 10px !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+}
+
+/* Tactile macOS button affordance in dark themes */
+button:not(:disabled) {
+  cursor: pointer;
+}
+
+:is(.dark, [data-theme='midnight-cassette']) button.border:not(:disabled):not(.\!border-0):not(.border-0):not(.border-transparent):not(.border-none) {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 1px 2px rgba(0, 0, 0, 0.28);
+}
+
+:is(.dark, [data-theme='midnight-cassette']) button.border:not(:disabled):not(.\!border-0):not(.border-0):not(.border-transparent):not(.border-none):hover {
+  border-color: var(--border-hover);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 1px 3px rgba(0, 0, 0, 0.36);
+}
+
+:is(.dark, [data-theme='midnight-cassette']) button.border:not(:disabled):not(.\!border-0):not(.border-0):not(.border-transparent):not(.border-none):active {
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.45);
+  filter: brightness(0.94);
+}
+
+:is(.dark, [data-theme='midnight-cassette']) button.bg-accent:not(:disabled) {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+:is(.dark, [data-theme='midnight-cassette']) button.bg-accent:not(:disabled):hover {
+  background-color: var(--accent-hover);
+}
+
+:is(.dark, [data-theme='midnight-cassette']) button.bg-accent:not(:disabled):active {
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.35);
+  filter: brightness(0.94);
+}
+
+/* Soft sage primary buttons & accent badges in Warm Paper theme (keeps --accent legible for text/icons) */
+[data-theme='warm-paper']:not(.high-contrast) button.bg-accent:not(:disabled),
+[data-theme='warm-paper']:not(.high-contrast) span.bg-accent.text-accent-fg {
+  background-color: var(--pill-active-bg);
+  color: var(--pill-active-text);
+  border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
+}
+
+[data-theme='warm-paper']:not(.high-contrast) button.bg-accent:not(:disabled):hover {
+  background-color: color-mix(in srgb, var(--pill-active-bg) 82%, var(--accent));
+}
+
+[data-theme='warm-paper']:not(.high-contrast) button.bg-accent:not(:disabled):active {
+  background-color: color-mix(in srgb, var(--pill-active-bg) 72%, var(--accent));
+}
+
+@media (prefers-contrast: more) {
+  [data-theme='warm-paper'] button.bg-accent:not(:disabled),
+  [data-theme='warm-paper'] span.bg-accent.text-accent-fg {
+    background-color: var(--accent);
+    color: var(--accent-fg);
+    border-color: transparent;
+  }
+}
